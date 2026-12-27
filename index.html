@@ -4,23 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مداواة النفوس</title>
+<meta name="description" content="أدعية وأذكار تشرح الصدر">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#062b2e;color:#fff;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
-.card{max-width:760px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.45);border-radius:28px;padding:48px 28px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
-h1{font-size:56px;margin:0 0 14px;color:#f4d77b}
-p{font-size:24px;line-height:1.9;margin:0 0 28px}
-a{display:inline-block;margin:6px;padding:14px 24px;border-radius:999px;background:#d4af37;color:#062b2e;text-decoration:none;font-weight:bold;font-size:20px}
-a.alt{background:transparent;color:#fff;border:1px solid #d4af37}
-.small{font-size:17px;opacity:.85;margin-top:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Almarai,Tahoma,sans-serif;background:#03181c;color:#fff;overflow-x:hidden}
+canvas#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:radial-gradient(circle at 50% 20%,#0d4b4f 0,#062b2e 42%,#021114 100%)}
+.glow{position:fixed;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.35;z-index:0;pointer-events:none}
+.g1{background:#d4af37;top:-25vmax;right:-15vmax;animation:drift 14s ease-in-out infinite alternate}
+.g2{background:#0ea5a4;bottom:-28vmax;left:-15vmax;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-6vmax,5vmax) scale(1.15)}}
+.progress{position:fixed;top:0;right:0;height:4px;background:linear-gradient(90deg,#f4d77b,#0ea5a4);width:0;z-index:50}
+nav{position:fixed;top:14px;right:50%;transform:translateX(50%);z-index:40;display:flex;gap:8px;padding:8px;border:1px solid rgba(244,215,123,.35);border-radius:999px;background:rgba(3,24,28,.65);backdrop-filter:blur(16px)}
+nav a{color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700}
+nav a:hover{background:rgba(212,175,55,.22)}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:grid;place-items:center;padding:110px 20px 70px;text-align:center}
+.wrap{max-width:980px;width:100%}
+.eyebrow{color:#f4d77b;letter-spacing:2px;font-weight:800}
+h1{font-family:Amiri,serif;font-size:clamp(58px,13vw,132px);line-height:1.05;margin:12px 0;background:linear-gradient(90deg,#fff7d6,#f4d77b,#d4af37,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 45px rgba(212,175,55,.18)}
+h2{font-family:Amiri,serif;font-size:clamp(38px,7vw,68px);margin:0 0 18px;color:#f4d77b}
+.lead{font-size:clamp(21px,3.4vw,32px);line-height:1.9;color:#e8f6f5}
+.btn{display:inline-block;margin:8px;padding:16px 30px;border-radius:999px;background:linear-gradient(135deg,#f4d77b,#d4af37);color:#062b2e;text-decoration:none;font-weight:800;font-size:20px;box-shadow:0 16px 40px rgba(212,175,55,.28);transition:.25s}
+.btn:hover{transform:translateY(-4px) scale(1.03)}
+.btn.alt{background:rgba(255,255,255,.06);color:#fff;border:1px solid #d4af37;box-shadow:none}
+.orb{width:min(330px,72vw);aspect-ratio:1;margin:34px auto;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#fff8d6,#f4d77b 28%,#0d4b4f 62%,#021114 78%);box-shadow:0 0 90px rgba(244,215,123,.45),inset -30px -30px 70px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:-22px;border:1px solid rgba(244,215,123,.45);border-radius:50%;transform:rotateX(68deg);animation:spin 12s linear infinite}
+.orb:after{inset:-42px;animation-duration:20s;animation-direction:reverse}
+@keyframes float{50%{transform:translateY(-18px)}}
+@keyframes spin{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px;text-align:right}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(244,215,123,.30);border-radius:26px;padding:26px;backdrop-filter:blur(14px);transition:.3s}
+.card:hover{transform:translateY(-8px) rotate(-.5deg);border-color:#f4d77b}
+.card h3{font-family:Amiri,serif;font-size:30px;color:#f4d77b;margin:0 0 10px}
+.card p{line-height:1.9;color:#e8f6f5;font-size:18px}
+.dhikr{font-family:Amiri,serif;font-size:clamp(30px,6vw,58px);line-height:1.8;color:#fff7d6}
+.counter{font-size:76px;font-weight:800;color:#f4d77b}
+.tap{cursor:pointer;border:0}
+.reveal{opacity:0;transform:translateY(45px) scale(.98);transition:1s cubic-bezier(.16,1,.3,1)}
+.reveal.show{opacity:1;transform:none}
+footer{position:relative;z-index:2;text-align:center;padding:36px;color:#cfe8e6}
+@media(max-width:640px){nav{width:calc(100% - 24px);justify-content:center}nav a{padding:8px 10px;font-size:14px}section{padding-top:95px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main class="card">
+<canvas id="stars"></canvas><div class="glow g1"></div><div class="glow g2"></div><div class="progress" id="progress"></div>
+<nav><a href="#home">الرئيسية</a><a href="#dua">الدعاء</a><a href="#adhkar">الأذكار</a><a href="#follow">تابعنا</a></nav>
+<main>
+<section id="home"><div class="wrap reveal">
+<div class="eyebrow">أدعية وأذكار تشرح الصدر</div>
 <h1>مداواة النفوس</h1>
-<p>أدعية وأذكار تشرح الصدر<br>دعاء جديد كل يوم</p>
-<a href="https://www.facebook.com/Modawaa25/">صفحة فيسبوك</a>
-<a class="alt" href="https://www.youtube.com/@Modawaa25">قناة يوتيوب</a>
-<div class="small">سبحان الله والحمد لله ولا إله إلا الله والله أكبر وتبارك الله</div>
+<div class="orb" aria-hidden="true"></div>
+<p class="lead">دعاء جديد كل يوم، وكلمات تطمئن القلب وتفتح باب الرجاء.</p>
+<a class="btn" href="https://www.facebook.com/Modawaa25/">صفحة فيسبوك</a>
+<a class="btn alt" href="https://www.youtube.com/@Modawaa25">قناة يوتيوب</a>
+</div></section>
+<section id="dua"><div class="wrap reveal">
+<h2>دعاء اليوم</h2>
+<p class="dhikr" id="duaText">اللهم اشرح صدورنا، ويسر أمورنا، وفرج همومنا، وارزقنا من حيث لا نحتسب.</p>
+<button class="btn tap" id="newDua">دعاء آخر</button>
+<button class="btn alt tap" id="speak">اسمع الدعاء</button>
+</div></section>
+<section id="adhkar"><div class="wrap reveal">
+<h2>سبحة الذكر</h2>
+<p class="lead">اضغط واذكر الله</p>
+<div class="counter" id="count">0</div>
+<p class="dhikr">سبحان الله والحمد لله ولا إله إلا الله والله أكبر وتبارك الله</p>
+<button class="btn tap" id="tap">اذكر</button>
+<button class="btn alt tap" id="reset">تصفير</button>
+</div></section>
+<section id="follow"><div class="wrap reveal">
+<h2>نور يصلك كل يوم</h2>
+<div class="cards">
+<div class="card"><h3>دعاء يومي</h3><p>مقطع قصير يذكرك بالله ويشرح صدرك في بداية يومك أو قبل نومك.</p></div>
+<div class="card"><h3>أذكار ثابتة</h3><p>أذكار مختارة بعناية، بكلمات واضحة وتصميم يليق بجلال المعنى.</p></div>
+<div class="card"><h3>شارك الأجر</h3><p>شارك الدعاء مع من تحب، فالدال على الخير كفاعله.</p></div>
+</div>
+<p style="margin-top:34px"><a class="btn" href="https://www.facebook.com/Modawaa25/">تابع على فيسبوك</a><a class="btn alt" href="https://www.youtube.com/@Modawaa25">اشترك في يوتيوب</a></p>
+</div></section>
 </main>
+<footer>مداواة النفوس — سبحان الله والحمد لله ولا إله إلا الله والله أكبر وتبارك الله</footer>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:170},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.8+.3,s:Math.random()*.35+.05,a:Math.random()}))}
+resize();addEventListener('resize',resize);
+(function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const s of stars){s.y-=s.s;if(s.y<0){s.y=canvas.height;s.x=Math.random()*canvas.width}s.a+=.02;ctx.globalAlpha=.35+Math.abs(Math.sin(s.a))*.65;ctx.fillStyle='#f4d77b';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()}requestAnimationFrame(draw)})();
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const duas=[
+'اللهم اشرح صدورنا، ويسر أمورنا، وفرج همومنا، وارزقنا من حيث لا نحتسب.',
+'اللهم إني أسألك العفو والعافية في الدنيا والآخرة.',
+'يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.',
+'اللهم آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.',
+'اللهم اغفر لنا وارحمنا واهدنا وعافنا وارزقنا.'
+];let di=0;
+document.getElementById('newDua').onclick=()=>{di=(di+1)%duas.length;const el=document.getElementById('duaText');el.style.opacity=0;setTimeout(()=>{el.textContent=duas[di];el.style.opacity=1},220);el.style.transition='opacity .25s'};
+document.getElementById('speak').onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById('duaText').textContent);u.lang='ar-SA';u.rate=.82;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));if(v)u.voice=v;speechSynthesis.speak(u)};
+let count=0;const countEl=document.getElementById('count');
+document.getElementById('tap').onclick=e=>{count++;countEl.textContent=count;countEl.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:220});burst(e.clientX,e.clientY)};
+document.getElementById('reset').onclick=()=>{count=0;countEl.textContent=0};
+function burst(x,y){for(let i=0;i<18;i++){const p=document.createElement('i');p.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:7px;height:7px;border-radius:50%;background:#f4d77b;z-index:60;pointer-events:none`;document.body.appendChild(p);const a=Math.random()*Math.PI*2,d=55+Math.random()*90;p.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-35}px) scale(.2)`,opacity:0}],{duration:750,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>p.remove()}}
+document.querySelector('.orb').addEventListener('click',e=>burst(e.clientX,e.clientY));
+</script>
 </body>
 </html>
